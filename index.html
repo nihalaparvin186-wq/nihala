@@ -39,17 +39,41 @@ p{color:var(--muted);font-size:15px;line-height:1.8}
 .hero h1{z-index:0}
 .hero .hphoto{z-index:1}
 .hero::after{z-index:1}
-nav{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:clamp(60px,12vw,150px)}
-.logo{font-size:20px;font-weight:700}
-.links{display:flex;gap:28px}
-.links a:hover{color:var(--lime)}
+.hero{padding-top:clamp(130px,17vw,210px)}
+.site-header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(29,44,0,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.12);transition:background .3s,box-shadow .3s}
+.site-header.scrolled{background:rgba(29,44,0,.94);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.hwrap{max-width:1320px;margin:0 auto;padding:14px var(--pad);display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{font-size:22px;font-weight:700;letter-spacing:-.04em;color:#fff}
+.brand span{color:var(--lime)}
+.hnav{display:flex;gap:30px;font-size:14px;color:#e9efdc}
+.hnav a{position:relative;transition:color .25s}
+.hnav a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--lime);transition:width .3s}
+.hnav a:hover{color:var(--lime)}
+.hnav a:not(.btn):hover::after{width:100%}
+.hcta{padding:11px 22px;font-size:13px}
+.hcta-m{display:none}
+.burger{display:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);cursor:pointer;padding:0;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.burger i{display:block;width:18px;height:2px;background:#fff;border-radius:2px;transition:.3s}
+.burger[aria-expanded="true"] i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] i:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+html{scroll-padding-top:80px}
+@media(max-width:860px){
+  .hcta{display:none}
+  .burger{display:flex}
+  .hnav{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:rgba(29,44,0,.97);padding:10px var(--pad) 22px;font-size:17px;max-height:0;overflow:hidden;opacity:0;visibility:hidden;transition:.3s}
+  .hnav.open{max-height:520px;opacity:1;visibility:visible}
+  .hnav a:not(.btn){padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+  .hnav a:not(.btn)::after{display:none}
+  .hcta-m{display:inline-block;margin-top:16px;text-align:center}
+}
 .hero h1{max-width:48%;font-size:clamp(38px,4.9vw,72px)}
 @media(max-width:700px){.hero h1{max-width:100%;font-size:clamp(40px,11vw,60px)}}
 .hero h1 em{font-style:normal;color:var(--lime)}
 .hero p{color:#e8eee0;max-width:520px;margin:24px 0 30px;font-size:16px}
 .hero .row{display:flex;gap:12px;flex-wrap:wrap}
 .chipline{margin-top:auto;padding-top:50px;display:flex;gap:26px;flex-wrap:wrap;font-size:13px;color:#e8eee0}
-@media(max-width:700px){.links{display:none}.hero h1{z-index:2}.hero .hphoto{width:100%;opacity:.5;-webkit-mask-image:none;mask-image:none;object-position:50% 35%}}
+@media(max-width:700px){.hero h1{z-index:2}.hero .hphoto{width:100%;opacity:.5;-webkit-mask-image:none;mask-image:none;object-position:50% 35%}}
 
 /* stats */
 .partners{text-align:center;padding-block:48px}
@@ -182,17 +206,24 @@ footer .fl:hover{color:var(--lime);transform:translateX(6px)}
 <body>
 <div class="bg"></div>
 
+<header class="site-header" id="header">
+  <div class="hwrap">
+    <a href="#top" class="brand">Nihala<span>.</span></a>
+    <nav class="hnav" id="hnav" aria-label="Main">
+      <a href="#services">Services</a><a href="#approach">360° Approach</a><a href="#work">Clients</a><a href="#about">About</a><a href="#faq">FAQ</a>
+      <a href="#contact" class="btn lime hcta-m">Hire Me</a>
+    </nav>
+    <a href="#contact" class="btn lime hcta">Hire Me</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
 <div class="site">
 
 <!-- HERO -->
 <section class="hero" id="top">
   <!-- To switch back to the camera-facing photo: src="hero.jpg" and object-position 50% 57% in the .hphoto CSS -->
   <img class="hphoto" src="working.jpg" alt="Nihala Parvin, digital marketer in Kochi">
-  <nav>
-    <a href="#top" class="logo">Nihala.</a>
-    <div class="links"><a href="#services">Services</a><a href="#approach">360° Approach</a><a href="#work">Clients</a><a href="#about">About</a><a href="#faq">FAQ</a></div>
-    <a href="#contact" class="btn lime">Hire Me</a>
-  </nav>
   <h1>Digital marketing built to <em>grow</em> your brand.</h1>
   <p>I’m Nihala Parvin, a 360° digital marketer, video editor and graphic designer in Kochi — one partner for strategy, content, creative and ads.</p>
   <div class="row"><a href="#contact" class="btn lime">Let’s Work Together →</a><a href="#work" class="btn ghost">My Clients</a></div>
@@ -321,6 +352,10 @@ footer .fl:hover{color:var(--lime);transform:translateX(6px)}
 
 <script>
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1});
+const hdr=document.getElementById('header'),hn=document.getElementById('hnav'),bg=document.getElementById('burger');
+const onS=()=>hdr.classList.toggle('scrolled',scrollY>30);onS();addEventListener('scroll',onS,{passive:true});
+bg.onclick=()=>{const o=hn.classList.toggle('open');bg.setAttribute('aria-expanded',o)};
+hn.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{hn.classList.remove('open');bg.setAttribute('aria-expanded','false')}));
 const phs=[...document.querySelectorAll('.about .ph')];let pi=0;
 phs.forEach(p=>p.style.objectPosition=p.dataset.pos);
 const show=n=>{pi=(n+phs.length)%phs.length;phs.forEach((p,i)=>p.classList.toggle('on',i===pi))};
