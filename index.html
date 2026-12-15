@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nihala Parvin | 360° Digital Marketer in Kochi</title>
 <meta name="description" content="Nihala Parvin – 360° digital marketer, video editor and graphic designer based in Kochi. Helping brands grow with strategy, content and creative.">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#1d2a00;--dark:#263500;--lime:#d8ff4d;--sage:#d8e8ca;--lav:#e1e4f8;--cream:#e9f6b9;--muted:#6f7568;--pad:clamp(22px,6vw,80px)}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -39,6 +39,13 @@ p{color:var(--muted);font-size:15px;line-height:1.8}
 .hero h1{z-index:0}
 .hero .hphoto{z-index:1}
 .hero::after{z-index:1}
+.wi{width:1.25em;height:1.25em;fill:currentColor;vertical-align:-.25em;margin-right:8px;flex:none}
+.wa-link{display:inline-flex;align-items:center;color:#fff;font-weight:600;transition:.25s}
+.wa-link:hover{color:var(--lime)}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:90;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 28px rgba(0,0,0,.35);animation:wapulse 2.4s infinite;transition:transform .3s}
+.wa-float svg{width:32px;height:32px;fill:#fff}
+.wa-float:hover{transform:scale(1.1)}
+@keyframes wapulse{0%{box-shadow:0 10px 28px rgba(0,0,0,.35),0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 10px 28px rgba(0,0,0,.35),0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 10px 28px rgba(0,0,0,.35),0 0 0 0 rgba(37,211,102,0)}}
 .hero{padding-top:clamp(130px,17vw,210px)}
 .site-header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(29,44,0,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.12);transition:background .3s,box-shadow .3s}
 .site-header.scrolled{background:rgba(29,44,0,.94);box-shadow:0 10px 30px rgba(0,0,0,.25)}
@@ -107,17 +114,17 @@ html{scroll-padding-top:80px}
 
 /* work */
 .work{background:#f6f9ee}
-.logos{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
-.logo{aspect-ratio:3/2;background:#fff;border:1px solid #e1e8d4;border-radius:16px;display:grid;place-items:center;padding:22px;transition:.35s}
-.logo:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(38,53,0,.12);border-color:var(--lime)}
-.logo img{max-width:100%;max-height:100%;object-fit:contain;filter:grayscale(1);opacity:.8;transition:.35s}
-.logo:hover img{filter:none;opacity:1}
-.logo span{display:none}
-.logo.empty{border:1.5px dashed #c3cfae;background:transparent}
-.logo.empty span{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#9aa688}
+.logos{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.logo{width:calc((100% - 3*16px)/4);aspect-ratio:3/2;background:#fff;border:1px solid #e1e8d4;border-radius:16px;display:grid;place-items:center;padding:clamp(12px,1.6vw,22px);transition:.35s;overflow:hidden}
+.logo:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(38,53,0,.14);border-color:var(--lime)}
+.logo{position:relative;padding:0!important;--lp:clamp(12px,1.6vw,22px)}
+.logo img{position:absolute;left:var(--lp);top:var(--lp);width:calc(100% - 2*var(--lp));height:calc(100% - 2*var(--lp));object-fit:contain;transition:.35s}
+.logo.dark{background:#1d2a00;border-color:#1d2a00}
+@media(max-width:1000px){.logo{width:calc((100% - 2*16px)/3)}}
+@media(max-width:560px){.logos{gap:12px}.logo{width:calc((100% - 12px)/2)}}
 .note{margin-top:22px;font-size:13px}
-@media(max-width:900px){.logos{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:560px){.logos{grid-template-columns:1fr 1fr}}
+
+
 
 /* faq */
 .faq{background:var(--dark);color:#fff;display:grid;grid-template-columns:1fr 1.5fr;gap:50px}
@@ -140,9 +147,14 @@ summary::-webkit-details-marker{display:none}
 .about .ph.on{opacity:1}
 .about::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(0deg,#1b3411 0%,rgba(27,52,17,.85) 18%,rgba(27,52,17,.5) 38%,rgba(27,52,17,.15) 60%,transparent 78%)}
-.about .cap{position:absolute;left:var(--pad);right:calc(var(--pad) + 130px);bottom:clamp(28px,4vw,52px);z-index:2;max-width:820px}
-.about .who{font-size:clamp(13px,1.4vw,16px);font-weight:500;color:#e6ff5a;margin-bottom:14px}
-.about h2{color:#e6ff5a;font-size:clamp(26px,3.6vw,50px);letter-spacing:-.045em;line-height:1.08}
+.about .cap{position:absolute;left:var(--pad);right:calc(var(--pad) + 130px);bottom:clamp(24px,4vw,52px);z-index:2;max-width:780px;
+  padding:clamp(20px,3vw,36px);border-radius:24px;border:1px solid rgba(255,255,255,.2);
+  background:linear-gradient(135deg,rgba(24,40,0,.62),rgba(24,40,0,.28));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 50px rgba(0,0,0,.28)}
+.about .who{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#1d2a00;background:var(--lime);padding:7px 14px;border-radius:30px}
+.about h2{font-family:Outfit,Inter,sans-serif;font-weight:400;color:rgba(255,255,255,.92);font-size:clamp(19px,2.3vw,32px);line-height:1.45;letter-spacing:.005em;margin-top:16px}
+.about h2::before{content:"“";display:block;font-weight:600;font-size:2.2em;line-height:.6;height:.4em;color:var(--lime);opacity:.9}
+.about h2 .hl{font-weight:600;color:var(--lime);white-space:nowrap;background:linear-gradient(transparent 88%,rgba(216,255,77,.55) 88%);padding-bottom:1px}
+@media(max-width:700px){.about{height:640px}.about .ph{bottom:auto;height:74%;-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent);mask-image:linear-gradient(180deg,#000 78%,transparent)}.about .cap{left:14px;right:14px;bottom:14px;border-radius:20px;padding:16px 18px 18px}.about h2{font-size:18px;margin-top:12px;line-height:1.5}.about .who{font-size:9.5px;padding:6px 12px;letter-spacing:.14em}}
 .about .arrows{position:absolute;right:var(--pad);bottom:clamp(28px,4vw,52px);z-index:3;display:flex;gap:12px}
 .about .arrows button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.14);backdrop-filter:blur(6px);color:#fff;font-size:18px;cursor:pointer;transition:.3s}
 .about .arrows button:hover{background:#e6ff5a;color:var(--ink)}
@@ -206,6 +218,9 @@ footer .fl:hover{color:var(--lime);transform:translateX(6px)}
 <body>
 <div class="bg"></div>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol></svg>
+<a class="wa-float" href="https://wa.me/917012881791?text=Hi%20Nihala%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" aria-label="Chat with Nihala on WhatsApp"><svg><use href="#wa"/></svg></a>
+
 <header class="site-header" id="header">
   <div class="hwrap">
     <a href="#top" class="brand">Nihala<span>.</span></a>
@@ -227,7 +242,7 @@ footer .fl:hover{color:var(--lime);transform:translateX(6px)}
   <h1>Digital marketing built to <em>grow</em> your brand.</h1>
   <p>I’m Nihala Parvin, a 360° digital marketer, video editor and graphic designer in Kochi — one partner for strategy, content, creative and ads.</p>
   <div class="row"><a href="#contact" class="btn lime">Let’s Work Together →</a><a href="#work" class="btn ghost">My Clients</a></div>
-  <div class="chipline"><span>📍 Kochi, Kerala</span><span>📞 +91 70128 81791</span></div>
+  <div class="chipline"><span>📍 Kochi, Kerala</span><a class="wa-link" href="https://wa.me/917012881791?text=Hi%20Nihala%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener"><svg class="wi"><use href="#wa"/></svg>Chat on WhatsApp</a></div>
 </section>
 
 <!-- STATS -->
@@ -272,18 +287,19 @@ footer .fl:hover{color:var(--lime);transform:translateX(6px)}
 <!-- WORK -->
 <section class="work" id="work">
   <div class="head reveal"><h2>Brands I’ve worked with</h2><a href="#contact" class="btn">Become my next client →</a></div>
-  <!-- Put each client logo in  named client-01.png ... client-10.png. Missing logos show an empty slot. -->
+  
   <div class="logos reveal">
-    <div class="logo"><img src="client-01.png" alt="Client 1 logo" onerror="this.parentNode.classList.add('empty');this.remove()"><span>Client logo</span></div>
-    <div class="logo"><img src="client-02.png" alt="Client 2 logo" onerror="this.parentNode.classList.add('empty');this.remove()"><span>Client logo</span></div>
-    <div class="logo"><img src="client-03.png" alt="Client 3 logo" onerror="this.parentNode.classList.add('empty');this.remove()"><span>Client logo</span></div>
-    <div class="logo"><img src="client-04.png" alt="Client 4 logo" onerror="this.parentNode.classList.add('empty');this.remove()"><span>Client logo</span></div>
-    <div class="logo"><img src="client-05.png" alt="Client 5 logo" onerror="this.parentNode.classList.add('empty');this.remove()"><span>Client logo</span></div>
-    <div class="logo"><img src="client-06.png" alt="Client 6 logo" onerror="this.parentNode.classList.add('empty');this.remove()"><span>Client logo</span></div>
-    <div class="logo"><img src="client-07.png" alt="Client 7 logo" onerror="this.parentNode.classList.add('empty');this.remove()"><span>Client logo</span></div>
-    <div class="logo"><img src="client-08.png" alt="Client 8 logo" onerror="this.parentNode.classList.add('empty');this.remove()"><span>Client logo</span></div>
-    <div class="logo"><img src="client-09.png" alt="Client 9 logo" onerror="this.parentNode.classList.add('empty');this.remove()"><span>Client logo</span></div>
-    <div class="logo"><img src="client-10.png" alt="Client 10 logo" onerror="this.parentNode.classList.add('empty');this.remove()"><span>Client logo</span></div>
+    <div class="logo"><img src="flybay.webp" alt="FlyBay Tourism L.L.C logo" loading="lazy"></div>
+    <div class="logo"><img src="prohealth.png" alt="ProHealth Associates logo" loading="lazy"></div>
+    <div class="logo dark"><img src="spice-palette.png" alt="The Spice Palette Indian Cuisine logo" loading="lazy"></div>
+    <div class="logo"><img src="kp-autox.png" alt="KP AutoX Premium Used Cars logo" loading="lazy"></div>
+    <div class="logo"><img src="elachi-royal.jpg" alt="Elachi Royal logo" loading="lazy"></div>
+    <div class="logo"><img src="cheezou.jpg" alt="Cheezou logo" loading="lazy"></div>
+    <div class="logo dark"><img src="srasta.png" alt="Srasta Solutions logo" loading="lazy"></div>
+    <div class="logo"><img src="ias-eicra.png" alt="IAS-EICRA logo" loading="lazy"></div>
+    <div class="logo"><img src="al-shahama-optics.png" alt="Al Shahama Optics logo" loading="lazy"></div>
+    <div class="logo"><img src="the-esplanade.png" alt="The Esplanade logo" loading="lazy"></div>
+    <div class="logo"><img src="eira-perfume.png" alt="Eira Perfume logo" loading="lazy"></div>
   </div>
   <p class="note">Managing 10+ brands across social media, ads, SEO and content.</p>
 </section>
@@ -303,8 +319,8 @@ footer .fl:hover{color:var(--lime);transform:translateX(6px)}
 <section class="about" id="about">
   <img class="ph on" src="hero.jpg" data-pos="50% 56%" alt="Nihala Parvin">
   <img class="ph" src="working.jpg" data-pos="50% 80%" alt="Nihala Parvin working on her laptop">  <div class="cap">
-    <div class="who">Nihala Parvin, 360° Digital Marketer · Kochi</div>
-    <h2>“One year, 10+ clients, and one goal: work that looks good and performs. I treat every brand like a true growth partnership.”</h2>
+    <div class="who">Nihala Parvin · Digital Marketer · Kochi</div>
+    <h2>Work that <span class="hl">looks good and performs</span>. I treat every brand like a true growth partnership.</h2>
   </div>
   <div class="arrows"><button id="prev" aria-label="Previous photo">←</button><button id="next" aria-label="Next photo">→</button></div>
 </section>
@@ -314,8 +330,7 @@ footer .fl:hover{color:var(--lime);transform:translateX(6px)}
   <h2 class="reveal">Let’s grow your brand together</h2>
   <p>Tell me about your business and goals. I’ll reply with ideas on how to get you more visibility, leads and loyal customers.</p>
   <div class="row">
-    <a class="btn" href="https://wa.me/917012881791?text=Hi%20Nihala%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">WhatsApp Me →</a>
-    <a class="btn lime" style="background:#fff" href="tel:+917012881791">Call +91 70128 81791</a>
+    <a class="btn" href="https://wa.me/917012881791?text=Hi%20Nihala%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener"><svg class="wi"><use href="#wa"/></svg>WhatsApp Me →</a>
   </div>
 </section>
 
@@ -335,13 +350,12 @@ footer .fl:hover{color:var(--lime);transform:translateX(6px)}
           <div class="badge" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="ring" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs><text font-size="10.5" font-weight="600" fill="#1d2c00" textLength="228" lengthAdjust="spacing"><textPath href="#ring">360° DIGITAL MARKETING • KOCHI •</textPath></text></svg><b>360°</b></div></div><div><strong>Nihala Parvin</strong><span class="role">Digital Marketer · Video Editor · Designer</span></div></div>
         <div class="pill"><i></i>Open to new projects</div>
         <div class="fbtns">
-          <a class="btn lime" href="https://wa.me/917012881791?text=Hi%20Nihala%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">WhatsApp Me</a>
-          <a class="btn ghost" href="tel:+917012881791">Call Now</a>
+          <a class="btn lime" href="https://wa.me/917012881791?text=Hi%20Nihala%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener"><svg class="wi"><use href="#wa"/></svg>WhatsApp Me</a>
         </div>
       </div>
       <div><h3>Explore</h3><a class="fl" href="#services">Services</a><a class="fl" href="#approach">360° Approach</a><a class="fl" href="#work">Clients</a><a class="fl" href="#about">About</a><a class="fl" href="#faq">FAQ</a></div>
       <div><h3>Services</h3><a class="fl" href="#services">Social Media</a><a class="fl" href="#services">Paid Ads &amp; SEO</a><a class="fl" href="#services">Video Editing</a><a class="fl" href="#services">Graphic Design</a></div>
-      <div class="fcontact"><h3>Say hello</h3><a class="fl big" href="tel:+917012881791">+91 70128 81791</a><p>Kochi, Kerala, India</p></div>
+      <div class="fcontact"><h3>Say hello</h3><a class="fl big" href="https://wa.me/917012881791?text=Hi%20Nihala%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener"><svg class="wi"><use href="#wa"/></svg>Chat on WhatsApp</a><p>Kochi, Kerala, India</p></div>
     </div>
     <div class="word" aria-hidden="true">Nihala</div>
   </div>
